@@ -21,7 +21,7 @@
   }
   function security(frame,direction){
     return window.NEXUS_SECURITY
-      ? window.NEXUS_SECURITY.processFrame(frame,"bitstream-"+direction)
+      ? window.NEXUS_SECURITY.processFrame(frame,"bitstream")
       : {decision:"allow"};
   }
   function paint(){
