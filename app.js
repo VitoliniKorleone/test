@@ -70,7 +70,6 @@ let packets=0,routes=0;setInterval(()=>{packets+=Math.floor(2+Math.random()*7);r
     window.__nexusSimulationState={sequence,simulatedBits:simulatedBits.toString(),lastFrameChecksum:checksum};
     requestAnimationFrame(simulateFrame);
   }
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&running)requestAnimationFrame(simulateFrame)});
   window.addEventListener("pagehide",()=>{running=false},{once:true});
   requestAnimationFrame(simulateFrame);
 })();
