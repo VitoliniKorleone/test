@@ -62,12 +62,16 @@ let packets=0,routes=0;setInterval(()=>{packets+=Math.floor(2+Math.random()*7);r
     const sampleLength=Math.min(sampleBytes.length,frame.length-sampleOffset);
     frame.set(sampleBytes.subarray(0,sampleLength),sampleOffset);
     for(let i=sampleOffset+sampleLength;i<frame.length;i++)frame[i]=nextByte();
-    // Consume the synthetic frame locally; no browser/network API receives it.
+    // Pass this locally generated frame through the shared seven-layer
+    // educational security pipeline. Only synthetic frame length is inspected.
+    const securityResult=window.NEXUS_SECURITY
+      ? window.NEXUS_SECURITY.processFrame(frame,"bitstream")
+      : {decision:"allow"};
     let checksum=0;
     for(let i=0;i<frame.length;i++)checksum=(checksum+frame[i])&65535;
     simulatedBits+=BigInt(frame.length*8);
     // Keep only rolling counters; never retain an unbounded packet queue.
-    window.__nexusSimulationState={sequence,simulatedBits:simulatedBits.toString(),lastFrameChecksum:checksum};
+    window.__nexusSimulationState={sequence,simulatedBits:simulatedBits.toString(),lastFrameChecksum:checksum,securityDecision:securityResult.decision};
     requestAnimationFrame(simulateFrame);
   }
   window.addEventListener("pagehide",()=>{running=false},{once:true});
