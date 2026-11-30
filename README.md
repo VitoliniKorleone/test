@@ -29,7 +29,7 @@ External links lead to archives, libraries, research organisations and documenta
 
 - No analytics, cookies, accounts, forms or visitor tracking are implemented.
 - No visitor data or files are collected or uploaded.
-- The network-flow panel is a fictional local animation with generated counters. It does not scan networks, contact gateways, intercept traffic or distribute content.
+- The network-flow panel and hidden bitstream simulation are fictional, browser-local demonstrations. While the page is open, the bitstream loop builds a compact sample of public page text and processes 2,048 synthetic bits per animation frame in memory. It does not send anything to the WWW or make network requests; browser frame scheduling may slow in background tabs.
 - The browser cannot keep the site running after the visitor closes the page.
 - Static GitHub Pages hosting does not provide a shared server-side database or background service.
 
