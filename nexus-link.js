@@ -44,13 +44,15 @@
     // The remote side is represented by a fictional responder, not a server.
     const response=makeFrame("DOWNLINK-ACK-"+outCheck.toString(16),id);
     const responseCheck=checksum(response);
+    const expectedAck=encoder.encode("NEXUS|DOWNLINK-ACK-"+outCheck.toString(16)+"|"+id+"|");
+    const ackValid=expectedAck.every((value,index)=>response[index]===value);
     const inGate=security(response,"downlink");
-    if(inGate.decision==="allow"){
+    if(inGate.decision==="allow"&&ackValid){
       stats.inboundFrames++;stats.inboundBits+=response.length*8;stats.roundTrips++;
       stats.lastChecksum=responseCheck.toString(16).padStart(4,"0");
       stats.state="two-way loop complete";
-    } else stats.state="downlink held";
-    window.__NEXUS_LINK__={...stats,lastSequence:id,checksumValid:inGate.decision==="allow"};
+    } else stats.state=inGate.decision==="allow"?"acknowledgement mismatch":"downlink held";
+    window.__NEXUS_LINK__={...stats,lastSequence:id,checksumValid:ackValid};
     paint();
   }
   window.__NEXUS_LINK__={...stats,mode:"synthetic-duplex",externalConnections:0};
