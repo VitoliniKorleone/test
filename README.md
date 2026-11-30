@@ -14,7 +14,11 @@ No build step, package installation, secrets or server is required.
 
 - `index.html` — public website structure and educational sections.
 - `styles.css` — responsive purple/blue dusk visual design.
-- `app.js` — country profile data, search, navigation and decorative local-only network animation.
+- `app.js` — country profile data, search, navigation and synthetic bitstream animation.
+- `nexus-core.js` — hidden site-wide local simulation of allow/block/quarantine rules; no real traffic is inspected or changed.
+- `propaganda.html` — historical exhibition on communist propaganda systems.
+- `religious-underground.html` — comparative history of religious communities under communist rule.
+- `organized-crime.html` — historical guide to criminal underworlds, black markets and state relationships.
 - `.github/workflows/pages.yml` — GitHub Pages deployment.
 
 ## Editorial approach
@@ -29,7 +33,7 @@ External links lead to archives, libraries, research organisations and documenta
 
 - No analytics, cookies, accounts, forms or visitor tracking are implemented.
 - No visitor data or files are collected or uploaded.
-- The network-flow panel and hidden bitstream simulation are fictional, browser-local demonstrations. While the page is open, the bitstream loop builds a compact sample of public page text and processes 2,048 synthetic bits per animation frame in memory. It does not send anything to the WWW or make network requests; browser frame scheduling may slow in background tabs.
+- The network-flow panel, hidden bitstream loop and site-wide core are fictional, browser-local demonstrations. The core processes synthetic labels through illustrative allow/block/quarantine rules. They do not scan networks, inspect real traffic, contact gateways, intercept requests, upload content or change actual browser/network security. The hidden script is still inspectable in browser source; “hidden” means it has no visible dashboard.
 - The browser cannot keep the site running after the visitor closes the page.
 - Static GitHub Pages hosting does not provide a shared server-side database or background service.
 
