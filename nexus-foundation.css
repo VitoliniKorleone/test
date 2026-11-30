@@ -1,0 +1,35 @@
+/*
+ * NEXUS FOUNDATION SYSTEM
+ * An invisible architectural concept: a memorial's permanence, layered stone,
+ * measured axes, carved inscriptions and the continuous passage of water.
+ *
+ * This file defines design tokens only. Nothing here paints, positions,
+ * animates, hides or replaces visible page elements. The existing NEXUS
+ * presentation remains entirely controlled by styles.css.
+ */
+@layer nexus-foundation {
+  :root {
+    /* Monumental structure */
+    --nexus-foundation-plinth-depth: 1;
+    --nexus-foundation-axis-rhythm: 1;
+    --nexus-foundation-column-ratio: 1;
+    --nexus-foundation-courtyard-balance: 1;
+
+    /* Material vocabulary — intentionally not applied to visible elements */
+    --nexus-material-stone: #77717f;
+    --nexus-material-weathered-stone: #667f88;
+    --nexus-material-bronze: #b99a69;
+    --nexus-material-shadow: #171923;
+
+    /* Symbolic systems */
+    --nexus-memory-layer: 1;
+    --nexus-solidarity-layer: 1;
+    --nexus-conscience-layer: 1;
+    --nexus-waterline-continuity: 1;
+
+    /* Proportional rules for future structural work */
+    --nexus-foundation-measure: 8px;
+    --nexus-foundation-gutter: 3;
+    --nexus-foundation-depth: 4;
+  }
+}
