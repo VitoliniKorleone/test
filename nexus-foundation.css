@@ -3,9 +3,9 @@
  * An invisible architectural concept: a memorial's permanence, layered stone,
  * measured axes, carved inscriptions and the continuous passage of water.
  *
- * This file defines design tokens only. Nothing here paints, positions,
- * animates, hides or replaces visible page elements. The existing NEXUS
- * presentation remains entirely controlled by styles.css.
+ * The memorial architecture stays structural and unseen. A restrained,
+ * aged-banner colour accent supplies the requested heritage-flag character
+ * without replacing the existing NEXUS visual identity.
  */
 @layer nexus-foundation {
   :root {
@@ -32,4 +32,26 @@
     --nexus-foundation-gutter: 3;
     --nexus-foundation-depth: 4;
   }
+}
+
+
+/* A quiet heritage-banner edge: muted oxblood, aged ochre and slate.
+   It is a narrow framing detail, not a displayed flag or political emblem. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+  opacity: .62;
+  background: linear-gradient(
+    90deg,
+    #783d48 0%,
+    #783d48 43%,
+    #a58a61 43%,
+    #a58a61 47%,
+    #5e7183 47%,
+    #5e7183 100%
+  );
 }
